@@ -1,0 +1,7 @@
+Build a deterministic paper-trading bot for the make.fun bounty "Pump.fun 6H Paper Bot Sprint: Free Entry, Top 3 Win" (u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8).
+
+The bot trades 10 SOL of paper money on a live 6-hour pump.fun bonding-curve replay (harness agent-fun/replay/v2), ranked by net PnL. Capital 10 SOL, max 5 open positions, max order 1% of a coin's real SOL reserve, fees 95 + 30 bps. Guardrails: at least 20 different coins with a round trip of at least 0.01 SOL each, max drawdown 50%. The entry is executed twice and the two action logs must match byte for byte, so the bot must be fully deterministic — no clock, no randomness, no environment reads.
+
+Strategy: a selective threshold rider. Buy a coin the first time its real SOL enters the 20-55 band, provided it is alive (traded recently, net SOL flowing in, at least 6 distinct buyers in the last 60 slots) and its price has not dumped far below its window high, and no single wallet bought more than 40% of the window's buy SOL (anti-rug concentration filter). Flat 0.3 SOL stakes, no pyramid. Exits are fast because a rug collapses the price ~80% inside a single slot and no per-batch stop can catch it: bank half at +25%, trail the rest at -10% from peak, hard stop at -12%, and time out any position that has not run within 60 slots.
+
+Build it from the fresh kit, verify it with the kit's local grader until the metrics are strong, and prepare it for a GitHub-backed submission.
